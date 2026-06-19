@@ -1,0 +1,46 @@
+*visual-copilot.txt*   Ask/edit a visual selection via the GitHub Copilot CLI
+
+==============================================================================
+INTRODUCTION                                              *visual-copilot*
+
+visual-copilot.nvim drives the GitHub Copilot CLI (sandboxed: no file writes,
+no shell, no tools) to ask about or edit a visual selection. It requires the
+`copilot` CLI on PATH and Neovim 0.11+.
+
+==============================================================================
+COMMANDS                                         *visual-copilot-commands*
+
+:CopilotAsk              Ask about the visual selection; the answer is shown as
+                        markdown in a floating modal. One-shot (no chat).
+:CopilotEdit            Edit the visual selection in place. The modal closes on
+                        send, the region shows a loading highlight, and on
+                        success the selection is replaced (single undo) with a
+                        diff-stats notify. Fire-and-forget and concurrent.
+:CopilotCancelInFlight  Cancel all in-flight requests.
+
+==============================================================================
+MAPPINGS                                         *visual-copilot-mappings*
+
+These visual-mode <Plug> maps are always defined; map them yourself: >
+    vim.keymap.set("x", "<Leader>aa", "<Plug>(visual-copilot-ask)")
+    vim.keymap.set("x", "<Leader>ae", "<Plug>(visual-copilot-edit)")
+<
+Or opt into suggested defaults with setup({ default_mappings = true }).
+
+==============================================================================
+CONFIGURATION                                      *visual-copilot-config*
+
+setup() is optional. Call require("visual-copilot").setup({...}) to override
+defaults. See README.md for every option: cmd, model, effort, timeout_ms,
+extra_args, context (include_buffer, max_bytes), prompt_file, instructions,
+ask/edit per-feature overrides, ui, edit_ui, keymaps, default_mappings,
+mappings, max_in_flight. Prompt files and instructions support the template
+vars {filetype} {filepath} {filename} {selection} {buffer}.
+
+==============================================================================
+HEALTH                                             *visual-copilot-health*
+
+Run `:checkhealth visual-copilot` to verify Neovim version, the copilot CLI,
+config validity, and plugin wiring.
+
+ vim:tw=78:ts=8:ft=help:norl:
